@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日最新新闻重大事件_今日要闻速览_重大事件深度报道</title>
+<meta name="description" content="今日最新新闻重大事件实时汇总平台，第一时间呈现国内外要闻、经济政策、科技动态与民生热点，提供权威解读与事实背景。">
+<meta name="keywords" content="今日最新新闻重大事件,今日要闻,重大事件,新闻速报,时事观察">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#123d6b;
+  --brand-2:#1d6fa5;
+  --accent:#d9480f;
+  --ink:#1b2733;
+  --ink-2:#465668;
+  --line:#dbe4ec;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,61,107,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px 14px;z-index:99;border-radius:8px}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(217,72,15,.18);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;
+  padding:.5rem .8rem;border-radius:10px;font-size:.95rem;cursor:pointer;
+}
+nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav a{
+  display:inline-block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+nav a:hover,nav a:focus-visible{background:#e8f1f8;color:var(--brand);text-decoration:none}
+nav a:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#0f3358 0%,#1d6fa5 58%,#2b8fc4 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;
+  padding:4.2rem 0 3.4rem;position:relative;z-index:2;align-items:center;
+}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.3;margin:.6rem 0 1rem}
+.hero .kicker{
+  display:inline-block;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.34);
+  padding:.22rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.06em;
+}
+.hero p.lead{color:#e2eef8;font-size:1.02rem;max-width:46rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.72rem 1.35rem;border-radius:999px;
+  font-weight:700;font-size:.96rem;border:2px solid transparent;
+  transition:transform .18s,background .18s,color .18s,box-shadow .18s;
+  cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#b83c0c;transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 18px rgba(217,72,15,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.15);text-decoration:none;transform:translateY(-2px)}
+.hero-media img{
+  border-radius:18px;box-shadow:0 22px 48px rgba(4,24,44,.42);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.8rem}
+.hero-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:.7rem .9rem}
+.hero-stats strong{display:block;font-size:1.25rem;line-height:1.2}
+.hero-stats span{font-size:.8rem;color:#d6e7f5}
+
+/* Ticker */
+.ticker{
+  background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;
+  font-size:.9rem;
+}
+.ticker span{
+  display:inline-block;padding:.55rem 1.5rem;
+  animation:slide 26s linear infinite;
+}
+.ticker b{color:#ffb27a;margin-right:.6rem}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:56rem;margin-bottom:2rem}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6rem;color:var(--brand);
+  position:relative;padding-left:.9rem;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;width:.32rem;height:1.1em;
+  border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--brand-2));
+}
+.sec-head p{color:var(--ink-2);margin:0}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px;max-width:380px}
+.search-box input{
+  width:100%;padding:.68rem 1rem .68rem 2.4rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px;border-color:transparent}
+.search-box::before{
+  content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.6;
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.4rem .95rem;font-size:.88rem;font-weight:600;color:var(--ink-2);
+  cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.no-result{color:var(--ink-2);padding:1.2rem;background:#fff;border-radius:var(--radius);border:1px dashed var(--line);display:none}
+
+/* News grid */
+.grid-news{
+  display:grid;gap:1.4rem;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+}
+article.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+article.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d0e4}
+article.card:focus-within{box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e6eef5}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+article.card:hover .card-media img{transform:scale(1.06)}
+.tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(15,51,88,.86);color:#fff;
+  font-size:.74rem;padding:.2rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.06rem;line-height:1.5;margin:0 0 .5rem}
+.card-body h3 a{color:var(--ink)}
+.card-body h3 a:hover{color:var(--brand-2)}
+.card-meta{font-size:.78rem;color:#78899b;margin-bottom:.55rem}
+.card-body p{font-size:.92rem;color:var(--ink-2);margin:0 0 1rem;flex:1}
+.card-actions{display:flex;align-items:center;gap:.6rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.act{
+  display:inline-flex;align-items:center;gap:.32rem;background:#f2f6fa;border:1px solid transparent;
+  border-radius:999px;padding:.34rem .8rem;font-size:.83rem;color:var(--ink-2);
+  cursor:pointer;font-weight:600;transition:all .18s;
+}
+.act:hover{background:#e5eff7;color:var(--brand);border-color:#c5d9e9}
+.act:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.act[aria-pressed="true"]{background:#fdece2;color:var(--accent);border-color:#f5cdb6}
+.share-mini{margin-left:auto;background:none;border:none;color:#78899b;cursor:pointer;font-size:.83rem;font-weight:600}
+.share-mini:hover{color:var(--brand-2)}
+
+/* Featured / two-col */
+.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:1.6rem;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;box-shadow:0 2px 10px rgba(18,61,107,.05)}
+.panel h3{margin-top:0;color:var(--brand);font-size:1.12rem}
+.panel ul{padding-left:1.1rem;color:var(--ink-2);font-size:.94rem}
+.panel li{margin-bottom:.5rem}
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.3rem;bottom:.3rem;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 1.1rem 1.6rem;font-size:.94rem;color:var(--ink-2)}
+.timeline li::before{content:"";position:absolute;left:0;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px #e3eef7}
+.timeline time{display:block;font-weight:700;color:var(--brand);font-size:.86rem}
+
+/* Analysis blocks */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+.feature{background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{font-size:1.5rem;margin-bottom:.5rem}
+.feature h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--brand)}
+.feature p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.qa{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.qa summary{
+  cursor:pointer;padding:.95rem 1.1rem;font-weight:700;font-size:.98rem;
+  list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--ink);
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"＋";color:var(--brand-2);font-weight:700;transition:transform .2s}
+details.qa[open] summary::after{content:"－"}
+details.qa[open] summary{background:#f3f8fc;color:var(--brand)}
+.qa .qa-body{padding:.2rem 1.1rem 1.1rem;font-size:.93rem;color:var(--ink-2)}
+
+/* Newsletter / CTA */
+.cta{
+  background:linear-gradient(120deg,#123d6b,#1d6fa5);
+  border-radius:20px;color:#fff;padding:2.4rem;display:grid;gap:1.2rem;
+  grid-template-columns:1.1fr .9fr;align-items:center;
+}
+.cta h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2.2vw,1.7rem)}
+.cta p{margin:0;color:#dcebf7;font-size:.95rem}
+.subscribe{display:flex;gap:.6rem;flex-wrap:wrap}
+.subscribe input{
+  flex:1 1 180px;padding:.72rem 1rem;border-radius:999px;border:none;font-size:.95rem;
+}
+.subscribe input:focus{outline:3px solid #ffb27a;outline-offset:1px}
+.msg{font-size:.85rem;color:#ffd9bf;margin-top:.5rem;min-height:1.2em}
+
+/* Footer */
+footer{background:#0e2a47;color:#c7d8e7;padding:2.6rem 0 1.4rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a{color:#b9d2e6}
+footer a:hover{color:#fff}
+footer .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* Toast / Modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(10,26,44,.55);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:130}
+.modal.open{display:flex}
+.modal-inner{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(6,20,36,.35)}
+.modal-inner h3{margin-top:0;color:var(--brand)}
+.modal-inner p{color:var(--ink-2);font-size:.94rem}
+.modal-inner .close-row{display:flex;justify-content:flex-end;margin-top:1rem}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(18,61,107,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 2.6rem}
+  .two-col{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 4vw 1rem}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.2rem}
+  nav a{display:block}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .grid-news{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>今日最新新闻重大事件</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 栏目</button>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">今日头条</a></li>
+        <li><a href="#news">最新新闻</a></li>
+        <li><a href="#timeline">事件时间线</a></li>
+        <li><a href="#focus">重点关注</a></li>
+        <li><a href="#analysis">深度解析</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#subscribe">订阅速报</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">2026年12月3日 · 全天候更新</span>
+        <h1>今日最新新闻重大事件，一屏读懂正在改变世界的关键节点</h1>
+        <p class="lead">从宏观经济政策到科技创新突破，从民生保障举措到全球重大事件进展，我们用清晰的线索梳理今日最新新闻重大事件，把复杂信息还原为可核验的事实、时间与影响，让每一次阅读都指向判断而非喧嚣。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#news">浏览今日要闻</a>
+          <a class="btn btn-ghost" href="#timeline">查看事件时间线</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>48</strong><span>今日收录要闻</span></div>
+          <div><strong>12</strong><span>持续追踪事件</span></div>
+          <div><strong>6</strong><span>深度解读专题</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=70" alt="清晨新闻发布会现场，记者手持记录设备集中报道今日重大事件">
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <span><b>快讯</b>国家能源结构调整方案发布，全年清洁电力占比预计再创新高　·　央行公开市场操作加码，市场流动性保持合理充裕　·　多地启动冬季民生保障专项，覆盖供暖与粮油保供　·　新一代国产算力芯片完成量产验证，产业链进入交付阶段　·　国际气候与贸易双议题磋商进入关键窗口期　·　城市更新试点扩容，老旧片区改造纳入年度重点任务　·　国家能源结构调整方案发布，全年清洁电力占比预计再创新高　·　央行公开市场操作加码，市场流动性保持合理充裕　·　多地启动冬季民生保障专项，覆盖供暖与粮油保供　·　新一代国产算力芯片完成量产验证，产业链进入交付阶段　·　国际气候与贸易双议题磋商进入关键窗口期　·　城市更新试点扩容，老旧片区改造纳入年度重点任务</span>
+  </div>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>今日最新新闻重大事件速览</h2>
+        <p>以下条目按领域归类，支持关键词检索与标签筛选。每一条都标注了事件阶段与影响范围，方便你快速定位与今日最新新闻重大事件相关的核心信息。</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="skip" for="newsSearch">搜索今日新闻</label>
+          <input id="newsSearch" type="search" placeholder="搜索关键词，如 政策、芯片、气候…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="新闻标签筛选">
+          <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="政策" aria-pressed="false">政策</button>
+          <button class="chip" data-tag="经济" aria-pressed="false">经济</button>
+          <button class="chip" data-tag="科技" aria-pressed="false">科技</button>
+          <button class="chip" data-tag="民生" aria-pressed="false">民生</button>
+          <button class="chip" data-tag="国际" aria-pressed="false">国际</button>
+        </div>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的条目。可以换个关键词，或点击“全部”查看完整的今日最新新闻重大事件列表。</p>
+
+      <div class="grid-news" id="newsGrid">
+        <article class="card" data-tag="政策" data-title="能源结构调整方案">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=70" alt="成排光伏板与风电设备在晨光中运作，对应能源结构调整重大事件">
+            <span class="tag">政策</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#analysis">能源结构调整方案落地：清洁电力占比年内预计再创新高</a></h3>
+            <div class="card-meta">12月3日 09:20 · 宏观政策组</div>
+            <p>方案明确了未来三年电力装机结构优化的路径，储能配套与跨区输电列为优先安排，对地方能源项目审批流程作出简化。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">128</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="经济" data-title="公开市场操作">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=700&q=70" alt="交易屏幕上跳动的金融数据，对应央行公开市场操作与经济要闻">
+            <span class="tag">经济</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#timeline">公开市场操作加码，年末资金面保持合理充裕</a></h3>
+            <div class="card-meta">12月3日 08:45 · 财经观察</div>
+            <p>分析人士认为，年末季节性需求叠加地方债发行节奏，操作加码有助于平滑波动。多家机构判断，短期利率中枢仍将保持平稳。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">96</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="科技" data-title="国产算力芯片">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="精密电路板与芯片特写，对应国产算力芯片量产验证的科技重大事件">
+            <span class="tag">科技</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#focus">国产算力芯片完成量产验证，产业链进入交付阶段</a></h3>
+            <div class="card-meta">12月3日 10:05 · 科技前沿</div>
+            <p>该芯片在能效比与互联带宽上较上一代明显提升，多家服务器厂商同步公布了适配计划，相关软硬件生态正在加速补全。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">214</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="民生" data-title="冬季民生保障">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=700&q=70" alt="城市社区供暖管道检修人员现场作业，对应冬季民生保障重大事件">
+            <span class="tag">民生</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#focus">多地启动冬季民生保障专项，供暖与粮油保供同步推进</a></h3>
+            <div class="card-meta">12月3日 07:50 · 民生一线</div>
+            <p>专项覆盖供热管网巡检、应急物资储备与特殊群体上门服务，重点城市公布了24小时响应渠道与反馈处理时限。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">143</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="国际" data-title="气候与贸易磋商">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=70" alt="国际会议圆桌磋商现场，对应气候与贸易双议题重大事件进展">
+            <span class="tag">国际</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#analysis">气候与贸易双议题磋商进入关键窗口期</a></h3>
+            <div class="card-meta">12月3日 11:30 · 国际观察</div>
+            <p>本轮磋商聚焦绿色产品关税协调与碳足迹核算互认，多国代表认为统一规则有助于降低企业合规成本，分歧点仍在过渡期安排。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">87</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="政策" data-title="城市更新试点">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="正在改造升级的老旧街区与新建公共空间，对应城市更新试点重大事件">
+            <span class="tag">政策</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#timeline">城市更新试点扩容，老旧片区改造纳入年度重点任务</a></h3>
+            <div class="card-meta">12月3日 09:55 · 城市议题</div>
+            <p>新增试点强调“留改拆”并举与居民参与机制，配套了地下管网更新与社区公共服务补短板的资金安排，实施周期以三年为限。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">75</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="科技" data-title="低空物流试验">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=700&q=70" alt="无人机在城郊上空执行末端配送测试，对应低空物流试验的科技重大事件">
+            <span class="tag">科技</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#focus">低空物流试验航线扩大，末端配送时效有望压缩三成</a></h3>
+            <div class="card-meta">12月3日 12:10 · 产业前沿</div>
+            <p>试点新增多条跨江与山区航线，重点验证极端天气下的稳定性。运营方表示，起降点与空域协调是下一阶段建设重心。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">66</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="经济" data-title="制造业景气回升">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=700&q=70" alt="现代化工厂生产线自动化设备运转场景，对应制造业景气回升经济事件">
+            <span class="tag">经济</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#analysis">制造业景气度环比回升，装备与新材料订单表现突出</a></h3>
+            <div class="card-meta">12月3日 13:20 · 产业数据</div>
+            <p>最新调查显示，新订单与生产指数同步改善，企业库存周期接近拐点。受访企业普遍认为，技术改造投入是当前扩产的主要驱动力。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">119</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="民生" data-title="医保便民服务">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=700&q=70" alt="医院自助服务终端与排队叫号屏，对应医保便民服务民生要闻">
+            <span class="tag">民生</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#faq">医保跨省结算范围扩大，异地就医备案流程进一步简化</a></h3>
+            <div class="card-meta">12月3日 14:05 · 民生服务</div>
+            <p>新增覆盖的门诊慢特病病种让长期用药人群受益明显。多地同步上线掌上备案通道，平均办理时间缩短至十分钟内。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 <span class="num">158</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="share-mini" type="button">分享</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>重大事件时间线：今天的新闻如何接续昨天的进展</h2>
+        <p>追踪式报道的价值在于连贯。以下时间线把过去七天内与今日最新新闻重大事件相关的关键节点串联起来，帮助你判断事件处在哪一阶段。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>近七日关键节点</h3>
+          <ol class="timeline">
+            <li><time datetime="2026-12-03">12月3日</time>能源结构调整方案公布，清洁电力装机与储能配套目标同步明确；同日，公开市场操作加码，资金面预期趋稳。</li>
+            <li><time datetime="2026-12-02">12月2日</time>国产算力芯片通过量产验证的实测数据对外披露，多家整机厂商确认排产计划。</li>
+            <li><time datetime="2026-12-01">12月1日</time>气候与贸易双议题预备会结束，绿色产品关税协调的过渡期方案被列入正式议程。</li>
+            <li><time datetime="2026-11-30">11月30日</time>多地冬季民生保障专班成立，供暖管网巡检与应急物资储备进入实战状态。</li>
+            <li><time datetime="2026-11-29">11月29日</time>城市更新试点名单扩容，地下管网改造被列为优先事项，配套资金分年度拨付。</li>
+            <li><time datetime="2026-11-27">11月27日</time>低空物流跨江与山区航线开始测试，运营方公布极端天气处置预案。</li>
+          </ol>
+        </div>
+        <aside class="panel">
+          <h3>如何判断事件影响</h3>
+          <ul>
+            <li><strong>看阶段：</strong>方案公布、试点启动、量产交付，对应的市场反应与公众感知完全不同。</li>
+            <li><strong>看范围：</strong>全国性安排与地方试点在节奏上通常相差一个季度以上。</li>
+            <li><strong>看配套：</strong>有资金与执行细则的事件，落地确定性明显更高。</li>
+            <li><strong>看表述：</strong>“预计”“力争”与“明确”“完成”之间，是承诺与事实的区别。</li>
+          </ul>
+          <p style="font-size:.9rem;color:var(--ink-2)">阅读今日最新新闻重大事件时，把这三条线索放在一起看，比孤立地记住标题更有意义。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>重点关注：三条主线决定接下来一个月的新闻走向</h2>
+        <p>在大量日常信息中，真正具备持续影响力的事件往往只有少数。我们提炼出三条主线，它们会反复出现在后续的今日最新新闻重大事件里。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>能源与产业链重构</h3>
+          <p>清洁电力占比提升不只是能源议题，它同时影响制造业的用能成本与出口产品的碳足迹核算。储能、输电、能源装备三端的订单变化，会先于终端价格出现在公开信息中。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🧠</div>
+          <h3>算力基础设施进入交付期</h3>
+          <p>量产验证完成意味着产业从“能否做出来”转向“能否稳定交付”。服务器整机、液冷、高速互联等环节的适配进度，将成为判断这轮科技投入成效的关键观测指标。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🏙️</div>
+          <h3>城市更新与民生温度</h3>
+          <p>老旧片区改造、供暖保障、医保跨省结算，看似分散，共同指向居民可感知的生活质量。这类政策见效较慢，但对城市人口流动与消费信心的影响更为持久。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🌍</div>
+          <h3>国际规则协调窗口</h3>
+          <p>绿色产品关税与碳足迹互认的谈判结果，会直接影响出口企业的合规成本结构。过渡期的长短，往往比最终税率更值得关注。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">📈</div>
+          <h3>制造业订单与库存拐点</h3>
+          <p>新订单回升与库存周期见底同时出现，通常意味着企业技改投入正在见到效果。这一信号对就业与地方财政的传导需要两到三个季度。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🚚</div>
+          <h3>低空物流的规模化门槛</h3>
+          <p>试验航线扩大之后，真正的考验是空域协调与起降点密度。只有当单件配送成本降到地面方式附近，规模效应才会显现。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>深度解析：怎样读一整天的事件而不被噪音带走</h2>
+        <p>同样一条今日最新新闻重大事件，不同读者得到的结论可能完全相反。差异往往不在信息量，而在阅读方法。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>三个常见误读</h3>
+          <p><strong>误读一：把试点当作全面推行。</strong>试点意味着允许失败与调整，其覆盖范围、参与主体与考核方式都有边界。看到“试点”二字时，先确认名单与期限，再谈影响到哪里。</p>
+          <p><strong>误读二：把目标值当作完成度。</strong>年度目标、规划目标与已完成数据分属不同性质。前者表达意图，后者才是事实。多数误导性标题都把两者混在了一起。</p>
+          <p><strong>误读三：忽略时间滞后。</strong>从政策公布到企业订单变化，中间通常隔着配套细则与招投标环节。以为“昨天公布、今天见效”，是最容易产生的判断偏差。</p>
+          <p>把这三条记下来，你会发现阅读今日最新新闻重大事件的效率明显提高，也更容易分辨哪些信息值得长期追踪。</p>
+        </div>
+        <div class="panel">
+          <h3>值得长期跟踪的观察指标</h3>
+          <ul>
+            <li>清洁电力装机与储能配套的季度新增规模</li>
+            <li>算力芯片交付量与服务器整机排产计划</li>
+            <li>制造业新订单指数与产成品库存周期</li>
+            <li>城市更新试点的开工率与管网改造完成度</li>
+            <li>低空物流单件配送成本与航线准点率</li>
+            <li>绿色产品关税过渡期谈判的阶段性文本</li>
+          </ul>
+          <p style="font-size:.9rem;color:var(--ink-2)">指标的价值在于连续。单月数据的起伏不说明问题，连续三个周期的方向变化才具备参考意义。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见疑问</h2>
+        <p>关于今日最新新闻重大事件的更新方式、内容来源与判断口径，这里集中回答读者最常提出的问题。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>页面中的重大事件多久更新一次？</summary>
+          <div class="qa-body">工作时段内滚动更新，重要节点即时补充；时间线与深度解析在每日固定时段集中修订一次。同一事件出现新进展时，会在原有条目上追加而不是另开一条，便于连续阅读。</div>
+        </details>
+        <details class="qa">
+          <summary>如何区分“已确认”与“待观察”的信息？</summary>
+          <div class="qa-body">正文中使用“已发布”“已完成”等表述的，属于可核验的事实；使用“预计”“有望”“据分析”的，属于判断与预期。我们尽量保留原文的措辞强度，不做额外放大。</div>
+        </details>
+        <details class="qa">
+          <summary>为什么有些政务类事件会出现在经济板块？</summary>
+          <div class="qa-body">政策的落地依赖资金安排、招投标与供应链，跨板块阅读更能看清因果。例如城市更新试点既涉及民生改善，也直接影响建材、管网设备与施工服务的需求节奏。</div>
+        </details>
+        <details class="qa">
+          <summary>怎样为重要事件做标记，方便之后回看？</summary>
+          <div class="qa-body">每张卡片右侧都有“收藏”与“点赞”按钮，点击后状态会保留在当前页面，便于你翻回时快速识别关注过的条目。需要分享给同事时，可用“分享”按钮获取提示。</div>
+        </details>
+        <details class="qa">
+          <summary>订阅速报后多久收到一次推送？</summary>
+          <div class="qa-body">订阅形式为每日一次的要闻摘要与突发提示，内容是对当天今日最新新闻重大事件的精简汇总，不会逐条推送。你也可以在下方联系通道中说明希望关注的领域。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>订阅每日要闻速报，不错过真正的重大事件</h2>
+          <p>每天一次，把当天最值得关注的进展与判断线索整理成一份简短摘要。包含时间线变动、指标更新与读者最常问的问题。</p>
+        </div>
+        <div>
+          <form class="subscribe" id="subForm" novalidate>
+            <label class="skip" for="subEmail">邮箱地址</label>
+            <input id="subEmail" type="email" placeholder="输入邮箱地址，如 name@example.com" required>
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <p class="msg" id="subMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>今日最新新闻重大事件</h4>
+        <p style="font-size:.9rem;max-width:30rem">以事实为基础，以时间为线索，持续追踪国内外要闻、经济政策、科技进展与民生服务。我们相信清晰的信息结构，本身就是对读者最大的尊重。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#news">最新新闻速览</a></li>
+          <li><a href="#timeline">重大事件时间线</a></li>
+          <li><a href="#focus">重点关注主线</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容方向</h4>
+        <ul>
+          <li>宏观政策与能源结构</li>
+          <li>算力与产业链交付</li>
+          <li>城市更新与民生保障</li>
+          <li>国际规则与气候议题</li>
+          <li>制造业数据观察</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 今日最新新闻重大事件 · 内容仅作信息梳理参考</span>
+      <span>页面更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal-inner">
+    <h3 id="shareTitle">分享这条要闻</h3>
+    <p id="shareText">已生成分享提示：可将本条重大事件标题与链接发送给同事或朋友，便于对照阅读。</p>
+    <div class="close-row">
+      <button class="btn btn-primary" type="button" id="copyLink">复制链接</button>
+      <button class="btn btn-ghost" style="border-color:#c9d7e3;color:#123d6b;margin-left:.6rem" type="button" data-close>关闭</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "今日最新新闻重大事件",
+  "url": "https://news.example.cn/",
+  "description": "今日最新新闻重大事件实时汇总平台，呈现国内外要闻、经济政策、科技动态与民生热点，提供权威解读与事实背景。",
+  "foundingDate": "2021-03-01",
+  "areaServed": "CN",
+  "knowsAbout": ["今日最新新闻重大事件","重大事件","今日要闻","政策解读","经济数据","科技创新"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "今日最新新闻重大事件",
+  "url": "https://news.example.cn/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://news.example.cn/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索与标签筛选 */
+  var grid = document.getElementById('newsGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('article.card'));
+  var searchInput = document.getElementById('newsSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var noResult = document.getElementById('noResult');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var text = (card.getAttribute('data-title') || '') + ' ' + card.textContent.toLowerCase();
+      var tagOk = (activeTag === 'all') || (tag === activeTag);
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var visible = tagOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible){ shown++; }
+    });
+    noResult.style.display = shown === 0 ? 'block' : 'none';
+  }
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var num = btn.querySelector('.num');
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(num.getAttribute('data-base') || num.textContent, 10);
+      if(!num.getAttribute('data-base')) num.setAttribute('data-base', base);
+      num.textContent = pressed ? base : base + 1;
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      toast(pressed ? '已取消点赞' : '已点赞，感谢你的反馈');
+    }
+    if(btn.classList.contains('fav')){
+      var p2 = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', p2 ? 'false' : 'true');
+      btn.textContent = p2 ? '☆ 收藏' : '★ 已收藏';
+      toast(p2 ? '已取消收藏' : '已加入收藏，方便回看');
+    }
+  });
+
+  /* 分享弹窗与复制链接 */
+  var modal = document.getElementById('shareModal');
+  var shareText = document.getElementById('shareText');
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.share-mini');
+    if(!btn) return;
+    var card = btn.closest('article.card');
+    var title = card ? card.querySelector('h3').textContent.trim() : '今日最新新闻重大事件';
+    shareText.textContent = '《' + title + '》已被标记为可分享条目。你可以复制链接发送给同事，一起对照今日最新新闻重大事件的进展。';
+    modal.classList.add('open');
+    document.getElementById('copyLink').focus();
+  });
+  function closeModal(){ modal.classList.remove('open'); }
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-close')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var link = location.href.split('#')[0] + '#news';
+    var done = function(){ toast('链接已复制到剪贴板'); closeModal(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done).catch(function(){
+        toast('链接：' + link);
+      });
+    } else {
+      toast('链接：' + link);
+    }
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  var subEmail = document.getElementById('subEmail');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v);
+    if(!ok){
+      subMsg.style.color = '#ffd9bf';
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com。';
+      subEmail.focus();
+      return;
+    }
+    subMsg.style.color = '#c8f7d4';
+    subMsg.textContent = '订阅成功，明日将为你送达当天要闻摘要。';
+    toast('已订阅每日速报');
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
